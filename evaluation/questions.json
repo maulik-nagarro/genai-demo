@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "question": "What is the main architectural idea of the Transformer in 'Attention is all you need'?",
+    "type": "standalone",
+    "expected_sources": { "attention": [1, 2, 3] },
+    "reference": "The transformer is an Encoder-decoder model based solely on attention mechanism. Dispensing with recurrence and convolutions entirely. The encoder and decoder are each a stack of 6 identical layers built from multi head self attention and possession-wise Fully connected feed forward networks with makes trend much more paralllizable."
+  },
+  {
+    "id": 2,
+    "question": "Why does it use multiple attention heads instead of a single one?",
+    "type": "follow-up",
+    "expected_sources": { "attention": [4, 5] },
+    "reference": "Multi head attention allows the model to jointly attend to information from different representation subspaces at different position with a signal. Attention head averaging inhabits this. The transform uses h = 8 parallel attention heads, each with d_k = d_v = 64."
+  },
+  {
+    "id": 3,
+    "question": "What 2 pre-training tasks does BERT use? ",
+    "type": "standalone",
+    "expected_sources": { "bert": [4] },
+    "reference": "BERT uses two unsupervise PRE training task. 1. masked LM: 15% of worldpiece Token are chosen at random in the model PRE predicts them. A chosen token is replaced by [mask] 80% of the time and left unchanged 10% of the time. 2. Next sentence.ic (NSP): a binary task predicating whether sentence B actually follows sentence A"
+  },
+  {
+    "id": 4,
+    "question": "How did Roberta change that pre-training receipe?",
+    "type": "follow-up",
+    "expected_sources": { "roberta": [1, 2] },
+    "reference": "Roberta found that bird was significantly under drainage and changed the recipe by 1. training the model longer with bigger batches over more data. About 160 GB of tax and share of the 16GB. 2. removing the next sentence prediction objective, 3. training on long run sequence and 4. dynamic place in the new masking pattern applied to training data instead of NERT's static masking."
+  },
+  {
+    "id": 5,
+    "question": "Did removing the next sentence Prediction objective hurt its performance?",
+    "type": "follow-up",
+    "expected_sources": { "roberta": [5] },
+    "reference": "No. RobertA found that removing the NSP loss matches or slightly improves downstream task performance in context to the finding of the original BERT paper."
+  },
+  {
+    "id": 6,
+    "question": "What is T5's Texto text framework?",
+    "type": "standalone",
+    "expected_sources": { "t5": [1, 2, 3] },
+    "reference": "T5 treats every text processing problem as a text to text task. The model takes text as an input and produces text as output. Allows the same model objective, training procedure and decoding procedure to be used for every task such as translation, summarization, classification, equation, answering with a task prefix like Translate English to Germany the model which tasks to perform. "
+  },
+  {
+    "id": 7,
+    "question": "What dataset was it pre trained on and how was the dataset created?",
+    "type": "follow-up",
+    "expected_sources": { "t5": [6, 7] },
+    "reference": " T5 was pretended on C4. The colossal clean crowd corpus about 750 GB of clean English Text created from Common Corel web data. It was cleaned with heuristics such as keeping online and sending intermittent punctuation, discarding short pages and lines, removing pages with offensive words or code like context, duplicating repeated text, and keeping on English pages. "
+  },
+  {
+    "id": 8,
+    "question": "How many parameters does the largest GPT 3 model have in what is few short learning?",
+    "type": "standalone",
+    "expected_sources": { "ai": [1, 6, 8] },
+    "reference": "The largest GPT 3 model has 175 billion parameters. In few shot in context learning, the model is given an initial language task description of your demonstration of the task in its context at inference time and then completes the new example with no gradient updates or fine tuning. 0 showed an one shark is 0 or one demonstration."
+  },
+  {
+    "id": 9,
+    "question": "How is its approach to downstream take task different from fine tuning BERT?",
+    "type": "follow-up",
+    "expected_sources": {"ai": [1,6], "bert": [3,5]},
+    "reference": "GPT 3 is supplied without any great interprets or fine tuning a task and fuel short demonstrations are specified. Purely vertex interaction with the model. BERT is instead found tuned: It is initialized with a pre trained parameters and allow parameters of an internal labor data from each dimensional task heading. Only small task pressing output layer. "
+  },
+  {
+    "id": 10,
+    "question": "What do these people say about GPT 4's architects?",
+    "type": "out-of-scope",
+    "expected_sources": {},
+    "reference": "Could not find this in the document instead of the answering from general knowledge."
+  }
+]
